@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -39,13 +40,17 @@ const BROADCAST_ITEMS = [
 
 export default function HomePage() {
   const { addToCart, setSelectedProduct } = useStore();
+  const [showAllPopular, setShowAllPopular] = useState(false);
 
   const discountedProducts = PRODUCTS.filter(
     (p) => Boolean(p.originalPriceMnt && p.originalPriceMnt > p.priceMnt),
   );
-  const popularProducts = PRODUCTS.filter(
+  const allPopularProducts = PRODUCTS.filter(
     (p) => !(p.originalPriceMnt && p.originalPriceMnt > p.priceMnt),
-  ).slice(0, 8);
+  );
+  const visiblePopularProducts = showAllPopular
+    ? allPopularProducts
+    : allPopularProducts.slice(0, 12);
 
   const heroMain = PRODUCTS[0]; // Hoco Q64 Polaris 65W Power Bank
   const heroSecondary = PRODUCTS[2]; // Hoco HT1 Pro Speaker
@@ -53,7 +58,7 @@ export default function HomePage() {
   return (
     <div className="pb-16">
       {/* Hero Section */}
-      <section className="tech-grid-bg relative overflow-hidden bg-slate-950 text-white">
+      <section className="tech-grid-bg relative overflow-hidden bg-gradient-to-br from-[#0f2942] via-[#1b3a6b] to-[#1e1b4b] text-white">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-rose-300 backdrop-blur-sm">
@@ -244,7 +249,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {discountedProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -278,7 +283,7 @@ export default function HomePage() {
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {popularProducts.map((product) => (
+          {visiblePopularProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
@@ -287,6 +292,19 @@ export default function HomePage() {
             />
           ))}
         </div>
+
+        {!showAllPopular && allPopularProducts.length > 12 && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllPopular(true)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-sm transition-colors hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+            >
+              <span>Үлдсэн {allPopularProducts.length - 12} бүтээгдэхүүнийг харах</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Wholesale CTA Banner */}
