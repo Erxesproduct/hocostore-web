@@ -5,7 +5,7 @@ import { BRAND } from '@/data/brand';
 export function SiteFooter() {
   return (
     <footer className="border-t border-slate-800 bg-slate-950 text-slate-300">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-10">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -90,7 +90,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-slate-900">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-[11px] text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 py-5 text-[11px] text-slate-500 sm:flex-row sm:px-6 lg:px-10">
           <span>© 2026 {BRAND.name} ({BRAND.domain}). Бүх эрх хуулиар хамгаалагдсан.</span>
           <span>Powered by erxes 3.0 e-Commerce</span>
         </div>

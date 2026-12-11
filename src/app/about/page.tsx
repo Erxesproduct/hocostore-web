@@ -16,7 +16,7 @@ import { formatMNT } from '@/lib/erxes';
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10">
       <div className="tech-grid-bg rounded-3xl bg-slate-950 p-8 text-white sm:p-12">
         <span className="inline-block rounded-full bg-rose-600/20 px-3 py-1 text-xs font-bold text-rose-400">
           Бидний тухай

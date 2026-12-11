@@ -44,7 +44,7 @@ function ProductsCatalogInner() {
   }, [selectedCategory, query, sort]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <span className="text-xs font-bold tracking-wider text-rose-600 uppercase">
@@ -157,7 +157,7 @@ export default function ProductsPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-slate-500">
+        <div className="mx-auto max-w-[1440px] px-4 py-16 text-center text-sm text-slate-500">
           Бүтээгдэхүүнүүдийг ачаалж байна...
         </div>
       }
