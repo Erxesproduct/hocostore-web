@@ -29,14 +29,6 @@ const CATEGORY_ICONS: Record<CategoryId, typeof BatteryCharging> = {
   protection: Shield,
 };
 
-const BROADCAST_ITEMS = [
-  '⚡ HOCO 65W PD Power Bank & GaN цэнэглэгчүүд шинээр ирлээ',
-  '🚚 30,000₮-с дээш захиалгад Улаанбаатар хот дотор ҮНЭГҮЙ хүргэлт',
-  '🔥 Онцгой хямдралтай HOCO загварууд хязгаартай тоогоор',
-  '💳 QPay бүх банк & eBarimt (Хувь хүн / Байгууллага) шууд олгоно',
-  '📦 Бөөний захиалга & хамтын ажиллагаа: 9925-2797',
-];
-
 export default function HomePage() {
   const { addToCart, setSelectedProduct } = useStore();
   const [showAllPopular, setShowAllPopular] = useState(false);
@@ -156,27 +148,6 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Live Broadcast Ticker */}
-      <section
-        aria-label="Broadcast"
-        className="border-y border-rose-500/20 bg-gradient-to-r from-rose-600 via-rose-500 to-slate-900 text-white"
-      >
-        <div className="mx-auto flex max-w-[1440px] items-center overflow-hidden px-4 py-2.5 sm:px-6 lg:px-10">
-          <div className="relative flex-1 overflow-hidden">
-            <div className="broadcast-track gap-10">
-              {[...BROADCAST_ITEMS, ...BROADCAST_ITEMS].map((msg, idx) => (
-                <span
-                  key={idx}
-                  className="shrink-0 text-xs font-semibold tracking-wide text-white/95"
-                >
-                  {msg}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
       </section>

@@ -52,22 +52,3 @@ body {
   transform: translateY(-4px);
   box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.18);
 }
-
-@keyframes broadcast-marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.broadcast-track {
-  display: flex;
-  width: max-content;
-  animation: broadcast-marquee 30s linear infinite;
-}
-
-.broadcast-track:hover {
-  animation-play-state: paused;
-}
