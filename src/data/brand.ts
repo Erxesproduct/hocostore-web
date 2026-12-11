@@ -1,0 +1,16 @@
+export const BRAND = {
+  name: 'Hocostore online',
+  shortName: 'HOCO',
+  tagline: 'HOCO брэндийн бөөний болон жижиглэн худалдаа',
+  subtitle: 'Албан ёсны баталгаат технологийн дагалдах хэрэгсэл',
+  domain: 'hocostore.mn',
+  logoUrl: 'https://cdn.zochil.shop/8ddccf17-b23a-4d5c-b565-e0c7e0165320.jpg',
+  phone: '9925-2797',
+  phoneRaw: '99252797',
+  email: 'penny_org@yahoo.com',
+  address: 'Улаанбаатар хот (Онлайн захиалга & Бөөний нийлүүлэлт)',
+  workingHours: 'Даваа – Ням: 09:00 – 21:00',
+  catalogTotalCount: 749,
+  freeDeliveryThresholdMnt: 30000,
+  standardUbDeliveryFeeMnt: 5000,
+} as const;
