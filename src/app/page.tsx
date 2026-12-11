@@ -7,7 +7,6 @@ import {
   BatteryCharging,
   Car,
   Headphones,
-  Megaphone,
   Percent,
   Phone,
   PlugZap,
@@ -58,7 +57,7 @@ export default function HomePage() {
   return (
     <div className="pb-16">
       {/* Hero Section */}
-      <section className="tech-grid-bg relative overflow-hidden bg-gradient-to-br from-[#0f2942] via-[#1b3a6b] to-[#1e1b4b] text-white">
+      <section className="tech-grid-bg relative overflow-hidden bg-slate-950 text-white">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-rose-300 backdrop-blur-sm">
@@ -163,14 +162,10 @@ export default function HomePage() {
 
       {/* Live Broadcast Ticker */}
       <section
-        aria-label="Зарлал мэдээлэл"
+        aria-label="Broadcast"
         className="border-y border-rose-500/20 bg-gradient-to-r from-rose-600 via-rose-500 to-slate-900 text-white"
       >
         <div className="mx-auto flex max-w-[1440px] items-center overflow-hidden px-4 py-2.5 sm:px-6 lg:px-10">
-          <div className="mr-4 flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-extrabold tracking-wide uppercase backdrop-blur-sm">
-            <Megaphone className="h-3.5 w-3.5 text-amber-300" />
-            <span>Шуурхай мэдээ</span>
-          </div>
           <div className="relative flex-1 overflow-hidden">
             <div className="broadcast-track gap-10">
               {[...BROADCAST_ITEMS, ...BROADCAST_ITEMS].map((msg, idx) => (
